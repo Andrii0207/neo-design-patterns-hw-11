@@ -7,4 +7,4 @@
 {"record":{"type":"transaction","amount":"100.00","currency":"usd"},"error":"Invalid or missing timestamp"}
 {"record":{"type":"system_error","timestamp":"2025-05-01T12:17:00Z","level":"fatal","message":"Unknown error"},"error":"Invalid level"}
 {"record":{"type":"system_error","level":"info","message":"No timestamp"},"error":"Invalid or missing timestamp"}
-{"record":{"type":"system_error","timestamp":"2025-05-01T12:20:00Z","level":"info"},"error":"Cannot read properties of undefined (reading 'trim')"}
+{"record":{"type":"system_error","timestamp":"2025-05-01T12:20:00Z","level":"info"},"error":"Invalid message"}

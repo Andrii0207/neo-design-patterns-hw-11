@@ -16,12 +16,45 @@ const handlerMap = {
 };
 
 async function main() {
-  // зчитування даних
-  // створення mediator
-  // цикл по records:
-  //   - вибір handler-а через handlerMap
-  //   - try/catch: handle + mediator.onSuccess/onRejected
-  // finalize
+  const raw = await fs.readFile("src/data/records.json", "utf-8");
+  const records: DataRecord[] = JSON.parse(raw);
+
+  const mediator = new ProcessingMediator(
+    new AccessLogWriter(),
+    new TransactionWriter(),
+    new ErrorLogWriter(),
+    new RejectedWriter()
+  );
+
+  let ok = 0;
+  let failed = 0;
+
+  for (const record of records) {
+    const build = handlerMap[record.type];
+    if (!build) {
+      failed++;
+      mediator.onRejected(record, "Unsupported record type");
+      continue;
+    }
+
+    const handler = build();
+
+    try {
+      const processed = handler.handle(record);
+      mediator.onSuccess(processed);
+      ok++;
+    } catch (e: any) {
+      failed++;
+      mediator.onRejected(record, e.message);
+    }
+  }
+
+  await mediator.finalize();
+
+  console.log("[INFO] Завантажено записів:", records.length);
+  console.log("[INFO] Успішно оброблено:", ok);
+  console.log("[WARN] Відхилено з помилками:", failed);
+  console.log("[INFO] Звіт збережено у директорії output/");
 }
 
 main();

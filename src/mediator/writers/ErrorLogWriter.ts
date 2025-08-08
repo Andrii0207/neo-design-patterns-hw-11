@@ -4,9 +4,10 @@ import * as fs from "fs/promises";
 export class ErrorLogWriter {
   private lines: string[] = [];
   write(record: SystemErrorRecord) {
-    // TODO
+    this.lines.push(JSON.stringify(record));
   }
   async finalize() {
-    // TODO
+    await fs.mkdir("src/output", { recursive: true });
+    await fs.writeFile("src/output/errors.jsonl", this.lines.join("\n"));
   }
 }

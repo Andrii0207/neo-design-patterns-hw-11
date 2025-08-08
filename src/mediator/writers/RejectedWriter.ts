@@ -4,9 +4,10 @@ import * as fs from "fs/promises";
 export class RejectedWriter {
   private lines: string[] = [];
   write(record: DataRecord, error: string) {
-    // TODO
+    this.lines.push(JSON.stringify({ record, error }));
   }
   async finalize() {
-    // TODO
+    await fs.mkdir("src/output", { recursive: true });
+    await fs.writeFile("src/output/rejected.jsonl", this.lines.join("\n"));
   }
 }
